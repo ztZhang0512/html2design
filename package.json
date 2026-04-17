@@ -1,0 +1,19 @@
+{
+  "name": "html2sketch-extension",
+  "version": "0.1.0",
+  "description": "Browser extension to export HTML as Sketch JSON using html2sketch",
+  "private": true,
+  "scripts": {
+    "build:content": "esbuild src/content-script-src.js --bundle --outfile=dist/content-script.js --format=iife",
+    "build:inject": "esbuild src/inject-src.js --bundle --outfile=dist/inject.js --format=iife --global-name=html2sketchBundle --minify",
+    "build": "npm run build:inject && npm run build:content",
+    "sketch": "node scripts/json2sketch.js"
+  },
+  "dependencies": {
+    "html2sketch": "^1.0.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.18.0",
+    "jszip": "^3.10.1"
+  }
+}

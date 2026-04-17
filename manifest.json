@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "HTML → Sketch",
+  "version": "0.1.0",
+  "description": "将html文件转为json文件并自动将json文件转为sketch文件, 便于Sketch软件直接打开",
+  "permissions": ["scripting", "activeTab", "storage"],
+  "host_permissions": ["<all_urls>"],
+  "action": {
+    "default_popup": "src/popup.html",
+    "default_title": "Export Sketch JSON"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["dist/content-script.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["dist/inject.js"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
